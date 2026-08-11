@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Nouveau patient — LIMS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f5f5}
+nav{background:#1A6B3C;color:white;padding:0 24px;height:54px;display:flex;align-items:center;justify-content:space-between}
+nav a{color:white;text-decoration:none;font-size:14px;margin-left:16px;opacity:0.85}
+.brand{font-size:18px;font-weight:700}
+.container{max-width:700px;margin:24px auto;padding:0 20px}
+h1{font-size:22px;color:#1A6B3C;margin-bottom:20px}
+.card{background:white;border-radius:10px;padding:28px;box-shadow:0 1px 4px rgba(0,0,0,0.07)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.group{display:flex;flex-direction:column;gap:6px}
+.group.full{grid-column:1/-1}
+label{font-size:13px;font-weight:600;color:#555}
+input,select{padding:10px 12px;border:1px solid #ddd;border-radius:8px;font-size:14px;width:100%}
+input:focus,select:focus{outline:none;border-color:#1A6B3C}
+.btn{padding:12px 24px;background:#1A6B3C;color:white;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;margin-top:8px}
+.btn:hover{background:#2E8B57}
+.msg{padding:10px;background:#d4edda;color:#155724;border-radius:6px;margin-bottom:16px;font-size:13px}
+</style>
+</head>
+<body>
+<nav>
+  <span class="brand">🧬 LIMS Sénégal</span>
+  <div>
+    <a href="/">Accueil</a>
+    <a href="/patients/">Patients</a>
+    <a href="/logout/">Déconnexion</a>
+  </div>
+</nav>
+<div class="container">
+  <h1>➕ Nouveau patient</h1>
+  {% for message in messages %}
+  <div class="msg">{{ message }}</div>
+  {% endfor %}
+  <div class="card">
+    <form method="post">
+      {% csrf_token %}
+      <div class="grid">
+        <div class="group"><label>Nom</label><input type="text" name="nom" placeholder="Diallo" required></div>
+        <div class="group"><label>Prénom</label><input type="text" name="prenom" placeholder="Amadou" required></div>
+        <div class="group"><label>Date de naissance</label><input type="date" name="date_naissance" required></div>
+        <div class="group"><label>Sexe</label>
+          <select name="sexe" required>
+            <option value="">Choisir...</option>
+            <option value="M">Masculin</option>
+            <option value="F">Féminin</option>
+          </select>
+        </div>
+        <div class="group"><label>Téléphone</label><input type="text" name="telephone" placeholder="77 123 45 67" required></div>
+        <div class="group"><label>Région</label><input type="text" name="region" placeholder="Dakar" value="Dakar"></div>
+        <div class="group full"><label>Adresse</label><input type="text" name="adresse" placeholder="Rue 10, Médina, Dakar"></div>
+      </div>
+      <button type="submit" class="btn">✔ Enregistrer le patient</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>

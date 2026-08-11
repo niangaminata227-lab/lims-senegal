@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Tableau de bord — LIMS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f5f5}
+nav{background:#1A6B3C;color:white;padding:0 24px;height:54px;display:flex;align-items:center;justify-content:space-between}
+nav a{color:white;text-decoration:none;font-size:14px;margin-left:16px;opacity:0.85}
+nav a:hover{opacity:1}
+.brand{font-size:18px;font-weight:700}
+.container{max-width:1100px;margin:24px auto;padding:0 20px}
+h1{font-size:22px;color:#1A6B3C;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px}
+.stat{background:white;border-radius:10px;padding:20px;border-left:4px solid #1A6B3C;box-shadow:0 1px 4px rgba(0,0,0,0.07)}
+.stat-label{font-size:12px;color:#888;text-transform:uppercase;margin-bottom:6px}
+.stat-value{font-size:32px;font-weight:700;color:#1A6B3C}
+.card{background:white;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,0.07);overflow:hidden}
+.card-header{background:#e8f5ee;padding:14px 20px;font-weight:600;color:#1A6B3C;display:flex;justify-content:space-between;align-items:center}
+table{width:100%;border-collapse:collapse}
+th{background:#f5f5f5;padding:10px 14px;text-align:left;font-size:12px;color:#888;text-transform:uppercase}
+td{padding:12px 14px;border-bottom:1px solid #f0f0f0;font-size:14px}
+tr:hover td{background:#f9f9f9}
+.btn{display:inline-block;padding:7px 14px;border-radius:7px;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;border:none}
+.btn-green{background:#1A6B3C;color:white}
+.btn-outline{background:white;color:#1A6B3C;border:1px solid #1A6B3C}
+</style>
+</head>
+<body>
+<nav>
+  <span class="brand">🧬 LIMS Sénégal</span>
+  <div>
+    <a href="/">Accueil</a>
+    <a href="/patients/">Patients</a>
+    <a href="/patients/nouveau/">+ Nouveau</a>
+    <a href="/logout/">Déconnexion</a>
+  </div>
+</nav>
+<div class="container">
+  <h1>Tableau de bord — {{ today|date:"d F Y" }}</h1>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">Total patients</div>
+      <div class="stat-value">{{ total }}</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Utilisateur connecté</div>
+      <div class="stat-value" style="font-size:18px;margin-top:6px">{{ request.user.username }}</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Statut système</div>
+      <div class="stat-value" style="font-size:18px;color:#28a745;margin-top:6px">✅ Actif</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      Derniers patients enregistrés
+      <a href="/patients/nouveau/" class="btn btn-green">+ Nouveau patient</a>
+    </div>
+    <table>
+      <thead><tr><th>Dossier</th><th>Nom</th><th>Âge</th><th>Téléphone</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for p in patients_recents %}
+        <tr>
+          <td><code>{{ p.numero_dossier }}</code></td>
+          <td><strong>{{ p.prenom }} {{ p.nom }}</strong></td>
+          <td>{{ p.age }} ans</td>
+          <td>{{ p.telephone }}</td>
+          <td><a href="/patients/{{ p.pk }}/" class="btn btn-outline">Voir</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" style="text-align:center;padding:30px;color:#888">Aucun patient — <a href="/patients/nouveau/">Enregistrer le premier</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>
